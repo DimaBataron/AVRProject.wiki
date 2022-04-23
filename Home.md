@@ -2,8 +2,11 @@
 # Заголовок1
 
 слово1
-слово 2
-слово 3  
+<p align="justify"> Выравнивание по ширине </p>
+<p align="center"> Выравнивание по центру </p>
+<p> P значит абзац </p>
+
+
 Перенос строки(2 пробела + enter)
 ![ПринципРаботы](https://github.com/DimaBataron/AVRProject/blob/master/GitWiki/1.2.1.%D0%9F%D1%80%D0%B8%D0%BD%D1%86%D0%B8%D0%BF%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D1%8B.png)
 
