@@ -35,7 +35,7 @@
 Для решения этих задач были реализованы такие модули.
 Дальше ссылки на каждый модуль. Отдельным файлом в GitWiki.  
 
-1. BatOS
+1. [BatOS](https://github.com/DimaBataron/AVRProject/wiki/BatOS)
 2. BatIO
 3. BatAD9833
 4. SSD1306
