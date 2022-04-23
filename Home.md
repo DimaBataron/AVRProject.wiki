@@ -38,7 +38,7 @@
 Дальше ссылки на каждый модуль. Отдельным файлом в GitWiki.  
 
 1. [BatOS](https://github.com/DimaBataron/AVRProject/wiki/BatOS)
-2. BatIO
+2. [BatIO](https://github.com/DimaBataron/AVRProject/wiki/BatIO)
 3. BatAD9833
 4. SSD1306
 5. BatSPI
