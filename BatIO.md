@@ -8,7 +8,9 @@
 
 Все новые модули должны предоставлять пользовательский интерфейс, добавляя процедуры в этот модуль. Остальные части кода относятся к реализации, поэтому рекомендуется ограничивать к ним область видимости.  
 
-На блоксхеме ниже показана процедура предоставляемая пользовательскому коду для реализации вывода на экран
+На блоксхеме ниже показана процедура предоставляемая пользовательскому коду для реализации вывода на экран  
+
+### 1.BPrintf(char Mod,char *MasOut , char Str, char Col)
 ![BPrintf](https://github.com/DimaBataron/AVRProject/blob/master/GitWiki/BatIO-Print.png)  
 
 Как видно по блоксхеме код реализован с использованием вызова множества процедур, все эти процедуры очень просты и занимаются лишь тем что формируют очереди для процедур обработки очередей из
@@ -79,5 +81,45 @@ void QueuingPrintNum(char *MasOut){// MasOut это число unsignet int.
 		  Num = Num/10;
 	 }
 }
+```   
+
+Кроме процедур вывода информации на экран, библиотека предоставляет функционал для отправки информации на AD9833 по SPI. Но это не обязательно т.к. пользователь может переконфигурировать систему на вывод своей информации на любое другое устройство поддерживающее SPI.  
+
+Перед отправкой информации по SPI, необходимые очереди формируются с помощью двух процедур. Процедуры не представляют особой сложности с чем связано отсутствие блок схем на данный код.  
+
+
+### 2.SendFreqAD9833(unsigned long int Dec)  
+```c
+// процедура постановки в очередь отправку частоты на AD9833
+void SendFreqAD9833(unsigned long int Dec){
+	//запись номера задачи в массив для последующего вызова
+	unsigned long int *MasSPI = 0;
+	unsigned long int FreqReg;
+	FreqReg =(unsigned long) Dec*11; // Округлил т.к. с целыми быстрее вычисления 10.7374
+	FreqReg = ((FreqReg & 0xFFFF0000)<<2) | (FreqReg & 0x0000FFFF);
+	FreqReg = ((FreqReg & 0x00008000) << 2) | (FreqReg & 0xFFFF7FFF);
+	FreqReg = ((FreqReg & 0x00004000) << 2) | (FreqReg & 0xFFFFBFFF);
+	//Указываю что использую регистр FREQ0
+	FreqReg |= 0x40004000;
+	SPIQue[WriteQueSPI++] = SendFreqK; // Записываю номер задачи в массив
+	MasSPI = (unsigned long int *)(&SPIQue[WriteQueSPI]);
+	*MasSPI = FreqReg; // Записываю 4байта в массив SPIQue
+	WriteQueSPI +=4;
+	SPIQue[WriteQueSPI]=0xFF; // признак конца записи
+}
+```  
+
+### 3.SendModAD9833(unsigned char Mod)  
+
+```c
+void SendModAD9833(unsigned char Mod){
+	SPIQue[WriteQueSPI++]=SendModK; // Режим
+	SPIQue[WriteQueSPI++]=Mod;	 // Данные режима
+	SPIQue[WriteQueSPI]=0xFF; // Признак конца записи
+}
 ```
+
+Полный код данного модуля находится по ссылке.
+[BatIO](https://github.com/DimaBataron/AVRProject/blob/master/BatOS/BatIO.c)
+
 </p>
