@@ -6,8 +6,36 @@
 
 
 Ниже приведены блоксхемы двух процедур реализующие взаимодействие с cхемой генератора частоты AD9833  
+Возвращает 1 если передача длится  
 
-Также написать как осуществляется подключение данного модуля с помощью условной компиляции.
+### SendFreq()  
+Процедура передает байты частоты на AD9833 
+![SendFreq](https://github.com/DimaBataron/AVRProject/blob/master/GitWiki/%D0%A2%D0%9F-SendFreq.png)  
+
+### SendMod()
+Процедура передает байты режима на схему AD9833  
 
 
+![SendMod](https://github.com/DimaBataron/AVRProject/blob/master/GitWiki/%D0%A2%D0%9F-SendMod.png)  
+
+Подключение модуля осуществляется путем добавления макроопределений в файл 
+[SetupBatOS.h](https://github.com/DimaBataron/AVRProject/blob/master/BatOS/SetupBatOS.h)
+если они еще не определены.  
+
+
+```C
+// AD9833
+#define BatSPIM // Написать для использвования функций SPI
+#define AD9833M // для использования микросхемы генератора частоты
+#define SPILenTaskMas 2 // Длинна массива с адресами процедур на передачу по SPI
+
+#define Sin		0	//Синусоидальный сигнал
+#define Trian	2	//Треугольный
+#define DAC		40	//Сигнал с входа ЦАП деленный на 2
+#define DAC2    32	//Сигнал с входа ЦАП
+```  
+
+Файл с исходным кодом
+[BatAD9833.c](https://github.com/DimaBataron/AVRProject/blob/master/BatOS/BatAD9833.c)
+.
 </p>
